@@ -1,10 +1,10 @@
 de:
   # Menu & Labels
-  label_login_audit: Login-Überwachung
-  label_purge_logs: Alte Protokolle löschen
+  label_login_audit: Login-ﾃ彙erwachung
+  label_purge_logs: Alte Protokolle lﾃｶschen
   label_purge_older_than: "Aufbewahrungszeitraum:"
-  button_purge_old_logs: "Alte Protokolle löschen"
-  label_oldest_log_date: "Ältester vorhandener Eintrag"
+  button_purge_old_logs: "Alte Protokolle lﾃｶschen"
+  label_oldest_log_date: "ﾃ・tester vorhandener Eintrag"
   label_unknown_user: Unbekannter Benutzer
   label_x_months:
     one: "%{count} Monat"
@@ -24,34 +24,45 @@ de:
 
   # Settings
   setting_log_setting: Protokollierungseinstellung
-  setting_audit_api: API überwachen
-  setting_audit_api_filter_out_keys: API-Schlüssel filtern
-  setting_audit_rows_per_page: Einträge pro Seite
+  setting_audit_api: API ﾃｼberwachen
+  setting_audit_api_filter_out_keys: API-Schlﾃｼssel filtern
+  setting_audit_rows_per_page: Eintrﾃ､ge pro Seite
 
-  info_log_setting: Wählen Sie aus, welche Ereignisse protokolliert werden sollen
+  info_log_setting: Wﾃ､hlen Sie aus, welche Ereignisse protokolliert werden sollen
   info_audit_api: Auch API-Zugriffe protokollieren
-  info_audit_api_filter_out_keys: API-Schlüssel in URL durch [FILTERED] ersetzen
-  info_audit_rows_per_page: Anzahl der Protokolleinträge pro Seite
+  info_audit_api_filter_out_keys: API-Schlﾃｼssel in URL durch [FILTERED] ersetzen
+  info_audit_rows_per_page: Anzahl der Protokolleintrﾃ､ge pro Seite
 
   # Logging setting options
   settings:
     logging:
       nothing: Nichts
       successes: Nur Erfolge
-      failures: Nur Fehlschläge
+      failures: Nur Fehlschlﾃ､ge
       both: Beides
 
   # Notices & Errors
-  notice_la_records_deleted: "%{count} Protokolleinträge älter als %{date} gelöscht"
-  notice_la_records_all_deleted: "Alle %{count} Protokolleinträge gelöscht"
-  error_la_bad_parameters: Ungültige Parameter
+  notice_la_records_deleted: "%{count} Protokolleintrﾃ､ge ﾃ､lter als %{date} gelﾃｶscht"
+  notice_la_records_all_deleted: "Alle %{count} Protokolleintrﾃ､ge gelﾃｶscht"
+  error_la_bad_parameters: Ungﾃｼltige Parameter
 
   # Buttons
-  button_delete_all: Alle löschen
+  button_delete_all: Alle lﾃｶschen
   button_export_csv: CSV exportieren
 
   # Warning
-  warning_delete_all: Alle Protokolle werden gelöscht. Diese Aktion kann nicht rückgängig gemacht werden.
+  warning_delete_all: Alle Protokolle werden gelﾃｶscht. Diese Aktion kann nicht rﾃｼckgﾃ､ngig gemacht werden.
 
   # Permissions (for future use)
-  permission_view_login_audit: Login-Überwachung anzeigen
+  permission_view_login_audit: Login-ﾃ彙erwachung anzeigen
+
+  # Statistik
+  label_stats: "Statistik"
+  label_stats_ratio: "Verhﾃ､ltnis"
+  label_stats_success_failure: "Erfolgreich / Fehlgeschlagen"
+  label_stats_api_web: "API / Web"
+  label_stats_daily: "Tagesverlauf (letzte 30 Tage)"
+  label_stats_top_failure_ips: "IP-Adressen mit den meisten Fehlversuchen"
+  label_stats_top_failure_logins: "Logins mit den meisten Fehlversuchen"
+  label_stats_period: "Zeitraum"
+  label_stats_no_data: "Keine Daten"

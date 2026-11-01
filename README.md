@@ -237,6 +237,10 @@ If failure logging doesn't work:
 
 ## Changelog
 
+### v1.0.3 (2026-11-02)
+
+- Added German translation for statistics page (contributed by @NetwarHomewood, [#1](https://github.com/seraph3000/redmine_login_audit2/issues/1))
+-
 ### v1.0.2 (2026-07-12)
 
 - Migrated filtering to Redmine core Query API: removed the custom filter logic in favor of the standard filter UI (operators, add/remove filters, multi-value)

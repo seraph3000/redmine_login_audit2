@@ -193,6 +193,11 @@ end
 
 ## 変更履歴
 
+### v1.0.3 (2026-11-02)
+
+- Added German translation for statistics page (contributed by @NetwarHomewood, [#1](https://github.com/seraph3000/redmine_login_audit2/issues/1))
+- 統計ページのドイツ語翻訳を追加（@NetwarHomewood による貢献、[#1](https://github.com/seraph3000/redmine_login_audit2/issues/1)）
+
 ### v1.0.2 (2026-07-12)
 
 - フィルタをRedmineコアのQuery APIへ移行：独自フィルタロジックを廃止し、標準フィルタUI（演算子・フィルタの追加/削除・複数値）に統一

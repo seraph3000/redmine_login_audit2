@@ -14,7 +14,7 @@ Redmine::Plugin.register :redmine_login_audit2 do
   name 'Redmine Login Audit 2'
   author 'seraph3000 (Original: Martin Denizet)'
   description 'Audit login attempts and API access in Redmine'
-  version '1.0.2'
+  version '1.0.3'
   url 'https://github.com/seraph3000/redmine_login_audit2'
   author_url 'https://github.com/seraph3000'
 
