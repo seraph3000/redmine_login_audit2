@@ -162,7 +162,11 @@ class LoginAudit < ActiveRecord::Base
     def determine_login(user, params)
       return user.login if user
 
-      params.is_a?(Hash) ? (params['username'] || params[:username] || 'Unknown') : 'Unknown'
+      # controller params are ActionController::Parameters, not a Hash
+      params = params.to_unsafe_h if params.respond_to?(:to_unsafe_h)
+      return 'Unknown' unless params.is_a?(Hash)
+
+      (params['username'] || params[:username]).presence || 'Unknown'
     end
 
     def api_request?(request)

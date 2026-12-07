@@ -18,7 +18,11 @@ class CreateLoginAudits < ActiveRecord::Migration[7.2]
     end
 
     create_table :login_audits do |t|
-      t.references :user, foreign_key: true, index: true
+      # type: Redmine's users.id is a 4-byte integer (MySQL "int"); the default
+      # bigint makes MySQL refuse the foreign key ("Referencing column 'user_id'
+      # and referenced column 'id' ... are incompatible").
+      # on_delete: deleting a Redmine user keeps the audit entries (login stays).
+      t.references :user, type: :integer, foreign_key: { on_delete: :nullify }, index: true
       t.string :ip_address, limit: 45  # IPv6対応
       t.boolean :success, default: false, null: false
       t.string :login, limit: 255
