@@ -129,9 +129,11 @@ namespace :redmine_login_audit2 do
     puts "          Existing data preserved: #{record_count} records"
     puts
     puts "[NEXT STEPS]"
-    puts "  1. Restart Redmine"
-    puts "  2. Verify plugin works: Admin -> Login Audit"
-    puts "  3. (Optional) Clean up old migration records:"
+    puts "  1. Run remaining migrations to complete setup:"
+    puts "     bundle exec rake redmine:plugins:migrate RAILS_ENV=production"
+    puts "  2. Restart Redmine"
+    puts "  3. Verify plugin works: Admin -> Login Audit"
+    puts "  4. (Optional) Clean up old migration records:"
     puts "     rake redmine_login_audit2:cleanup_v1 RAILS_ENV=production"
     puts
   end

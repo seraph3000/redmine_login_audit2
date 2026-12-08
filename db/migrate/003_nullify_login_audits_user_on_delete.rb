@@ -4,13 +4,30 @@
 # replace a foreign key created without on_delete (installations migrated
 # before this fix) by one that sets user_id to NULL. The entries – including
 # the login name – are kept.
+#
+# 旧 redmine_login_audit からの移行ユーザーは user_id に FK がないため、
+# fk.nil? の場合も新規に FK を作成する必要がある。
 class NullifyLoginAuditsUserOnDelete < ActiveRecord::Migration[7.2]
   def up
-    fk = foreign_keys(:login_audits).find { |k| k.to_table.to_s == 'users' }
-    return if fk.nil? || fk.on_delete == :nullify
+    # user_id が bigint の場合、MySQL では型不一致で FK 作成が失敗するため
+    # ここではスキップし、004 でカラム型修正と合わせて FK を作成する
+    column = columns(:login_audits).find { |c| c.name == 'user_id' }
+    if column && column.sql_type =~ /bigint/i
+      Rails.logger.info 'LoginAudit: user_id is bigint — deferring FK fix to migration 004'
+      return
+    end
 
-    remove_foreign_key :login_audits, name: fk.name
-    add_foreign_key :login_audits, :users, on_delete: :nullify
+    fk = foreign_keys(:login_audits).find { |k| k.to_table.to_s == 'users' }
+
+    if fk.nil?
+      # FK が存在しない（旧プラグインからの移行 or テーブル直接作成）
+      add_foreign_key :login_audits, :users, on_delete: :nullify
+    elsif fk.on_delete != :nullify
+      # FK はあるが on_delete: :nullify でない（新規インストールの既存環境）
+      remove_foreign_key :login_audits, name: fk.name
+      add_foreign_key :login_audits, :users, on_delete: :nullify
+    end
+    # else: 既に on_delete: :nullify なので何もしない
   end
 
   def down
