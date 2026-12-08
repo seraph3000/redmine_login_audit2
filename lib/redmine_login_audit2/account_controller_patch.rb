@@ -2,24 +2,6 @@
 
 module RedmineLoginAudit2
   module AccountControllerPatch
-    # ログイン失敗時のキャプチャ
-    # Redmineのpassword_authentication メソッドをオーバーライド
-    def password_authentication
-      user = User.try_to_login(params[:username], params[:password], false)
-
-      if user.nil?
-        # ログイン失敗
-        LoginAudit.failure(nil, request, params)
-        invalid_credentials
-      elsif user.new_record?
-        # 自己登録が必要な場合
-        onthefly_creation_failed(user, { login: user.login, auth_source_id: user.auth_source_id })
-      else
-        # ログイン成功（Hooksで記録されるので、ここでは処理しない）
-        successful_authentication(user)
-      end
-    end
-
     # SAMLコールバック用のオーバーライド（redmine_samlプラグイン対応）
     # ロックされたユーザーがSSO経由でログインしようとした場合の失敗を記録
     def login_with_saml_callback
@@ -58,6 +40,29 @@ module RedmineLoginAudit2
       end
 
       LoginAudit.failure(nil, request, { username: params[:message] || 'saml_failure' })
+      super
+    end
+
+    private
+
+    # Redmine declares both private: keep them private (public methods of a
+    # controller are actions).
+    # Failed password login (unknown login or wrong password). Redmine calls
+    # this itself from password_authentication, so its login flow – including
+    # two-factor authentication and the checks for locked/inactive accounts –
+    # stays untouched. (An earlier version replaced password_authentication
+    # with a copy that called successful_authentication directly: users with
+    # 2FA enabled were logged in without the second factor, and locked users
+    # got a session started.)
+    def invalid_credentials
+      LoginAudit.failure(nil, request, params)
+      super
+    end
+
+    # Correct password, but the account is locked or not activated yet.
+    # Only for the password login – the SAML callback above records its own.
+    def handle_inactive_user(user, *args)
+      LoginAudit.failure(user, request, { username: user.login }) if action_name == 'login'
       super
     end
   end
