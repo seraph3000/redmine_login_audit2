@@ -237,8 +237,14 @@ If failure logging doesn't work:
 
 ## Changelog
 
-### v1.0.3 (2026-11-02)
+### v1.0.3 (2026-12-08)
 
+- Fixed two-factor authentication and account lock checks being bypassed on password login (contributed by @hi-ko, [#2](https://github.com/seraph3000/redmine_login_audit2/pull/2))
+- Fixed migration failure on MySQL caused by a `user_id` type mismatch ([#2](https://github.com/seraph3000/redmine_login_audit2/pull/2))
+- Fixed user deletion failing when login audit entries exist; `user_id` is now set to NULL and the entries are kept ([#2](https://github.com/seraph3000/redmine_login_audit2/pull/2))
+- Fixed the login name not being recorded for failed logins ([#2](https://github.com/seraph3000/redmine_login_audit2/pull/2))
+- Migration from redmine_login_audit now also creates the foreign key on `user_id`
+- Existing installations with a `bigint` `user_id` are converted to `integer`
 - Added German translation for statistics page (contributed by @NetwarHomewood, [#1](https://github.com/seraph3000/redmine_login_audit2/issues/1))
 -
 ### v1.0.2 (2026-07-12)
@@ -263,7 +269,9 @@ If failure logging doesn't work:
 
 ## License
 
-GNU General Public License v2.0
+MIT License. See [LICENSE](LICENSE) for details.
+
+Based on redmine_login_audit by Martin Denizet (MIT License).
 
 ## Credits
 

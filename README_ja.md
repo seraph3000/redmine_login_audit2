@@ -193,10 +193,16 @@ end
 
 ## 変更履歴
 
-### v1.0.3 (2026-11-02)
+### v1.0.3 (2026-12-08)
 
-- Added German translation for statistics page (contributed by @NetwarHomewood, [#1](https://github.com/seraph3000/redmine_login_audit2/issues/1))
-- 統計ページのドイツ語翻訳を追加（@NetwarHomewood による貢献、[#1](https://github.com/seraph3000/redmine_login_audit2/issues/1)）
+- パスワードログイン時に二要素認証とアカウントロックの確認が素通りしていた問題を修正（@hi-ko さん提供、[#2](https://github.com/seraph3000/redmine_login_audit2/pull/2)）
+- MySQLで `user_id` の型不一致によりマイグレーションが失敗する問題を修正（[#2](https://github.com/seraph3000/redmine_login_audit2/pull/2)）
+- ログイン監査の記録があるとユーザーを削除できない問題を修正。`user_id` をNULLにして記録は残す（[#2](https://github.com/seraph3000/redmine_login_audit2/pull/2)）
+- ログイン失敗時にログイン名が記録されない問題を修正（[#2](https://github.com/seraph3000/redmine_login_audit2/pull/2)）
+- 旧 redmine_login_audit からの移行時にも `user_id` の外部キーを作成するよう修正
+- 既存環境で `user_id` が `bigint` の場合は `integer` に変換
+- 統計ページのドイツ語訳を追加（@NetwarHomewood さん提供、[#1](https://github.com/seraph3000/redmine_login_audit2/issues/1)）
+
 
 ### v1.0.2 (2026-07-12)
 
@@ -220,7 +226,9 @@ end
 
 ## ライセンス
 
-GNU General Public License v2.0
+MIT License。詳細は [LICENSE](LICENSE) を参照してください。
+
+Martin Denizet 氏の redmine_login_audit（MIT License）をベースにしています。
 
 ## クレジット
 
