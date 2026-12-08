@@ -49,10 +49,14 @@ bundle exec rake redmine_login_audit2:check RAILS_ENV=production
 # 4. Run migration (preserves existing data)
 bundle exec rake redmine_login_audit2:migrate_from_v1 RAILS_ENV=production
 
-# 5. Restart Redmine
-touch tmp/restart.txt
+# 5. Run remaining plugin migrations
+bundle exec rake redmine:plugins:migrate RAILS_ENV=production
 
-# 6. (Optional) Clean up old migration records
+# 6. Restart Redmine
+    e.g. Passenger: passenger-config restart-app /path/to/redmine
+         systemd:   sudo systemctl restart <your-redmine-service>
+
+# 7. (Optional) Clean up old migration records
 bundle exec rake redmine_login_audit2:cleanup_v1 RAILS_ENV=production
 ```
 

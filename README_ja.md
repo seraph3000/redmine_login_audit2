@@ -49,10 +49,14 @@ bundle exec rake redmine_login_audit2:check RAILS_ENV=production
 # 4. 移行実行
 bundle exec rake redmine_login_audit2:migrate_from_v1 RAILS_ENV=production
 
-# 5. Redmine再起動
-systemctl restart httpd
+# 5. 残りのマイグレーションを実行
+bundle exec rake redmine:plugins:migrate RAILS_ENV=production
 
-# 6. (任意) 旧マイグレーションレコード削除
+# 6. Redmine再起動
+    例）Passenger: passenger-config restart-app /path/to/redmine
+        systemd:   sudo systemctl restart <Redmineのサービス名>
+
+# 7. (任意) 旧マイグレーションレコード削除
 bundle exec rake redmine_login_audit2:cleanup_v1 RAILS_ENV=production
 ```
 
