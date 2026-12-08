@@ -52,13 +52,14 @@ bundle exec rake redmine_login_audit2:migrate_from_v1 RAILS_ENV=production
 # 5. 残りのマイグレーションを実行
 bundle exec rake redmine:plugins:migrate RAILS_ENV=production
 
-# 6. Redmine再起動
-    例）Passenger: passenger-config restart-app /path/to/redmine
-        systemd:   sudo systemctl restart <Redmineのサービス名>
+# 6. Redmine再起動（Passenger）
+passenger-config restart-app /path/to/redmine
 
 # 7. (任意) 旧マイグレーションレコード削除
 bundle exec rake redmine_login_audit2:cleanup_v1 RAILS_ENV=production
 ```
+
+Passenger以外のアプリケーションサーバー（Puma、Unicornなど）を使っている場合は、手順6を環境に合わせた再起動方法に読み替えてください。
 
 ### Rakeタスク一覧
 
@@ -206,7 +207,7 @@ end
 - 旧 redmine_login_audit からの移行時にも `user_id` の外部キーを作成するよう修正
 - 既存環境で `user_id` が `bigint` の場合は `integer` に変換
 - 統計ページのドイツ語訳を追加（@NetwarHomewood さん提供、[#1](https://github.com/seraph3000/redmine_login_audit2/issues/1)）
-
+- LICENSE・READMEのライセンス表記をMITに戻した（v1.0.2で誤ってGPL v2に戻っていた）
 
 ### v1.0.2 (2026-07-12)
 

@@ -52,13 +52,14 @@ bundle exec rake redmine_login_audit2:migrate_from_v1 RAILS_ENV=production
 # 5. Run remaining plugin migrations
 bundle exec rake redmine:plugins:migrate RAILS_ENV=production
 
-# 6. Restart Redmine
-    e.g. Passenger: passenger-config restart-app /path/to/redmine
-         systemd:   sudo systemctl restart <your-redmine-service>
+# 6. Restart Redmine (Passenger)
+passenger-config restart-app /path/to/redmine
 
 # 7. (Optional) Clean up old migration records
 bundle exec rake redmine_login_audit2:cleanup_v1 RAILS_ENV=production
 ```
+
+If you use another application server (Puma, Unicorn, etc.), restart Redmine in the way that matches your setup in step 6.
 
 ### Available Rake Tasks
 
@@ -250,7 +251,8 @@ If failure logging doesn't work:
 - Migration from redmine_login_audit now also creates the foreign key on `user_id`
 - Existing installations with a `bigint` `user_id` are converted to `integer`
 - Added German translation for statistics page (contributed by @NetwarHomewood, [#1](https://github.com/seraph3000/redmine_login_audit2/issues/1))
--
+- Restored the MIT license notation in LICENSE and README (accidentally reverted to GPL v2 in v1.0.2)
+
 ### v1.0.2 (2026-07-12)
 
 - Migrated filtering to Redmine core Query API: removed the custom filter logic in favor of the standard filter UI (operators, add/remove filters, multi-value)
