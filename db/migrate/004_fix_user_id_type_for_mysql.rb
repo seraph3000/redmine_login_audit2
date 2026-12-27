@@ -23,11 +23,26 @@ class FixUserIdTypeForMysql < ActiveRecord::Migration[7.2]
     change_column :login_audits, :user_id, :integer
 
     # FK を再作成（on_delete: :nullify 付き）
+    nullify_orphaned_user_ids
     add_foreign_key :login_audits, :users, on_delete: :nullify
   end
 
   def down
     # 元に戻す必要は基本的にないが、念のため
     # bigint に戻してもRedmineのusers.idはintegerなので不整合になる
+  end
+
+  private
+
+  # 外部キー追加前に、存在しないユーザーを指す user_id を NULL にする。
+  # FK がなかった時期（旧 redmine_login_audit からの移行環境など）に削除された
+  # ユーザーの行が残っていると、add_foreign_key が既存行の検証で失敗するため。
+  # on_delete: :nullify と同じ扱いで、ログイン名などの記録はそのまま残る。
+  def nullify_orphaned_user_ids
+    execute <<~SQL
+      UPDATE login_audits SET user_id = NULL
+      WHERE user_id IS NOT NULL
+        AND NOT EXISTS (SELECT 1 FROM users WHERE users.id = login_audits.user_id)
+    SQL
   end
 end

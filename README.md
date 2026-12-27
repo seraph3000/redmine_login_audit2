@@ -242,6 +242,11 @@ If failure logging doesn't work:
 
 ## Changelog
 
+### v1.0.4 (2026-12-27)
+
+- Fixed migration 003/004 failing with a foreign key violation when `login_audits` contains entries of users that were deleted while no foreign key existed (e.g. installations migrated from redmine_login_audit). Such `user_id` values are now set to NULL before the foreign key is added; the entries, including the login name, are kept.
+- Added migration 005, which makes sure `user_id` is `integer` with a foreign key to `users` (`on_delete: :nullify`). It repairs installations where 004 is recorded but the foreign key is missing (e.g. `user_id` changed by hand before 004, or an interrupted run on MySQL, where schema changes are not rolled back)
+
 ### v1.0.3 (2026-12-08)
 
 - Fixed two-factor authentication and account lock checks being bypassed on password login (contributed by @hi-ko, [#2](https://github.com/seraph3000/redmine_login_audit2/pull/2))

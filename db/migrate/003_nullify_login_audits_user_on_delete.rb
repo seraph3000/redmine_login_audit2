@@ -21,6 +21,7 @@ class NullifyLoginAuditsUserOnDelete < ActiveRecord::Migration[7.2]
 
     if fk.nil?
       # FK が存在しない（旧プラグインからの移行 or テーブル直接作成）
+      nullify_orphaned_user_ids
       add_foreign_key :login_audits, :users, on_delete: :nullify
     elsif fk.on_delete != :nullify
       # FK はあるが on_delete: :nullify でない（新規インストールの既存環境）
@@ -32,5 +33,19 @@ class NullifyLoginAuditsUserOnDelete < ActiveRecord::Migration[7.2]
 
   def down
     # nothing to undo: the stricter key only made user deletion fail
+  end
+
+  private
+
+  # 外部キー追加前に、存在しないユーザーを指す user_id を NULL にする。
+  # FK がなかった時期（旧 redmine_login_audit からの移行環境など）に削除された
+  # ユーザーの行が残っていると、add_foreign_key が既存行の検証で失敗するため。
+  # on_delete: :nullify と同じ扱いで、ログイン名などの記録はそのまま残る。
+  def nullify_orphaned_user_ids
+    execute <<~SQL
+      UPDATE login_audits SET user_id = NULL
+      WHERE user_id IS NOT NULL
+        AND NOT EXISTS (SELECT 1 FROM users WHERE users.id = login_audits.user_id)
+    SQL
   end
 end
